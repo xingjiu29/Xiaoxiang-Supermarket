@@ -1,3 +1,9 @@
+#!name = 小象超市去广告
+#!desc = 移除开屏广告、全量弹窗与福利中心浮标、底栏会员红球与活动底图、首页金刚位角标/年货节大横幅/限时秒杀/严选好物/信息流轮播广告卡、搜索框轮播词/搜索发现/热搜榜单、购物车与我的页你可能想买、我的页会员卡/资产行/运营推广/企业采购批发价角标/中部横幅
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!tag = 去广告
+
 [Rule]
 DOMAIN, shark.dianping.com, REJECT
 DOMAIN, shark-mt.meituan.com, REJECT
@@ -39,7 +45,10 @@ IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
 [Rewrite]
 ^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ reject
 ^http:\/\/103\.37\.155\.60\/fetch reject
-^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest response-body-json-jq '(if .ios_imaicai_configs.data.customer then .ios_imaicai_configs.data.customer.ios_ret_shark_switch = false | .ios_imaicai_configs.data.customer.ios_ret_category_shark_switch = false else . end) | (if .sam_config_center.data.customer then .sam_config_center.data.customer.cronet_enable = false else . end) | (if .retail_tte_config.data.customer then .retail_tte_config.data.customer.encrypt_switch = 0 | .retail_tte_config.data.customer.encrypt_api_whitelist = [] else . end)'
+
+[Script]
+http-response ^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest script-path=https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/refs/heads/main/Xiaoxiang%20Supermarket.js, requires-body=true, tag=小象超市协议降级
+http-response ^https?:\/\/mall\.meituan\.com\/api\/c\/(?:home\/prefetch|homepage\/(?:\d+\/home\/v3|splash\/show\/v2|bubble\/operate\/info|special\/area\/spot\/\d+)|poi\/\d+\/(?:sku\/guesslike\/v3|direct\/sku\/list\/v4)|pit\/poi\/\d+\/card\/list|mallmember\/member\/(?:v1\/(?:myselfMemberGuideBar|queryFreeVegetableBubble|unclaimed_coupon_bubble|expiringRemind)|v2\/getPopupStatus)|malluser\/usercenter\/(?:templates|servicedatas)|personal\/center\/templates|banner\/poi\/\d+\/spot\/7|spu\/(?:searchtipV2|dynamic\/word\/recommend)|search\/hotwords|menu\/bottom\/tab\/recommend\/\d+|popup\/v2|privatedomain\/entrance\/getBottomFloat|jigsaw\/code\/(?:category-banner-500|category-list-search-default-words|shopping-cart-festival-guide-bubbles)\/poi\/\d+)(?:\?|$) script-path=https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/refs/heads/main/Xiaoxiang%20Supermarket.js, requires-body=true, tag=小象超市主接口净化
 
 [MitM]
-hostname = portal-portm.meituan.com, h.meituan.com, mall.meituan.com, maicai.meituan.com, apimobile.meituan.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
+hostname = portal-portm.meituan.com, h.meituan.com, mall.meituan.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
