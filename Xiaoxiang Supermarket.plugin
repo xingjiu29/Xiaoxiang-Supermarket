@@ -3,6 +3,8 @@
 #!author = 杏九
 #!homepage = https://t.me/XinG9102
 #!tag = 去广告
+#!icon = https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Spermarket.jpg
+#!loon_version = 3.5.3(1014)
 
 [Rule]
 DOMAIN, shark.dianping.com, REJECT
