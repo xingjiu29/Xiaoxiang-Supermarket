@@ -1,0 +1,45 @@
+[Rule]
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, mquic-mt.meituan.com, REJECT
+DOMAIN, mquic-default.meituan.com, REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(DOMAIN-KEYWORD,mquic-)),REJECT
+AND,((DOMAIN-SUFFIX,meituan.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,mall.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,maicai.meituan.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 101.50.8.60/32, REJECT, no-resolve
+IP-CIDR, 101.50.8.64/32, REJECT, no-resolve
+IP-CIDR, 101.50.8.65/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.60/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.64/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.65/32, REJECT, no-resolve
+IP-CIDR, 103.63.160.69/32, REJECT, no-resolve
+IP-CIDR, 103.37.152.97/32, REJECT, no-resolve
+IP-CIDR, 103.37.155.60/32, REJECT, no-resolve
+IP-CIDR, 103.37.155.77/32, REJECT, no-resolve
+IP-CIDR, 103.202.146.30/32, REJECT, no-resolve
+IP-CIDR, 203.76.217.51/32, REJECT, no-resolve
+IP-CIDR, 203.76.217.241/32, REJECT, no-resolve
+IP-CIDR, 203.76.217.243/32, REJECT, no-resolve
+IP-CIDR, 119.29.48.215/32, REJECT, no-resolve
+IP-CIDR, 42.193.128.160/32, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:303f::303f/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:3000:400b::400b/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT, no-resolve
+IP-CIDR6, 2405:1480:2000:3::5/128, REJECT, no-resolve
+
+[Rewrite]
+^https?:\/\/(?:httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ reject
+^http:\/\/103\.37\.155\.60\/fetch reject
+^https?:\/\/(?:portal-portm|h)\.meituan\.com\/horn_ios\/mergeRequest response-body-json-jq '(if .ios_imaicai_configs.data.customer then .ios_imaicai_configs.data.customer.ios_ret_shark_switch = false | .ios_imaicai_configs.data.customer.ios_ret_category_shark_switch = false else . end) | (if .sam_config_center.data.customer then .sam_config_center.data.customer.cronet_enable = false else . end) | (if .retail_tte_config.data.customer then .retail_tte_config.data.customer.encrypt_switch = 0 | .retail_tte_config.data.customer.encrypt_api_whitelist = [] else . end)'
+
+[MitM]
+hostname = portal-portm.meituan.com, h.meituan.com, mall.meituan.com, maicai.meituan.com, apimobile.meituan.com, httpdns.meituan.com, httpdnsvip.meituan.com, httpdnsmultiapi.meituan.com, httpdnsmultiapivip.meituan.com
